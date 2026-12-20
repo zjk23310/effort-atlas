@@ -10,7 +10,9 @@ A Super Productivity plugin that visualizes time spent and completed tasks throu
 - Completed task counts and a timeline of completed tasks.
 - Estimated versus actual time for completed tasks.
 - Date range, project and tag filters; click chart bars or rankings for task details.
-- Switch between Chinese and English using the button at the top of the dashboard. The preference is stored locally when browser storage is available.
+- Switch between Chinese and English using the button at the top of the dashboard. The preference is stored using the plugin's synced data and may sync to other devices.
+- Explore all-history project footprints, sort them by recent activity, time or completed tasks, and open a project's journey with its tracked-time milestones and completed tasks.
+- Replay a chosen day, Monday–Sunday week or calendar month; see tracked tasks, project totals and completed tasks. Discoveries highlight facts from the dashboard's selected date range.
 
 ## Installation
 
@@ -24,6 +26,8 @@ Time for tasks with multiple tags is divided evenly among those tags (excluding 
 
 Weekday averages include days with no tracked time. The cumulative chart starts at the beginning of the selected range. The estimated-versus-actual chart includes completed leaf tasks with a positive estimate, grouped by project; actual time is the task's lifetime total, even outside the selected completion-date range. Parent tasks are excluded to avoid double counting. All charts follow the date, project and tag filters.
 
+Project footprints and journeys cover all available history and do not use the dashboard filters. Time replay uses its own date and period, while respecting the dashboard's project and tag filters. Discoveries use the dashboard's date range and filters. Journeys and milestones are recalculated from current records; changing or deleting data, moving a task, editing its title or reopening it can change the past views. They are not immutable historical snapshots.
+
 ## Development and releases
 
 Run `node test-dashboard.cjs` for the dashboard's basic aggregation tests. To package the plugin in Windows PowerShell, run:
@@ -34,4 +38,4 @@ Compress-Archive -Path manifest.json,index.html -DestinationPath effort-dashboar
 
 The ZIP must contain `manifest.json` and `index.html` at its root. The generated ZIP is ignored by Git; upload it as a GitHub Release asset. GitHub's automatically generated source-code ZIP contains the entire repository under a top-level folder and is not the plugin installation package.
 
-Before publishing, make sure the version in `manifest.json`, committed source and installation package match. Push the source, open **Releases → Draft a new release**, create a matching tag (for example `v1.2.0`), select the target branch, add release notes, attach `effort-dashboard.zip`, and publish.
+Before publishing, make sure the version in `manifest.json`, committed source and installation package match. Push the source, open **Releases → Draft a new release**, create a matching tag (for example `v1.3.0`), select the target branch, add release notes, attach `effort-dashboard.zip`, and publish.

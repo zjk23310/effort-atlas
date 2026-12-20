@@ -15,6 +15,8 @@ const get = id => { if (!els.has(id)) els.set(id,new Element(id)); return els.ge
 get('range').value='7';
 const t=(id,extra)=>({id,title:id,projectId:'p',tagIds:['a','b'],isDone:false,subTaskIds:[],timeSpentOnDay:{},...extra});
 const api={
+  saved: [], loadSyncedData: async()=>null,
+  persistDataSynced: async(value,key)=>{api.saved.push([value,key]);},
   getTasks:async()=>[t('parent',{subTaskIds:['child'],timeSpentOnDay:{'2026-12-19':10800000}}),t('child',{parentId:'parent',timeSpentOnDay:{'2026-12-19':7200000}})],
   getArchivedTasks:async()=>[t('<archived>',{isDone:true,doneOn:new Date(2026,11,20,1).getTime(),timeEstimate:7200000,timeSpent:3600000,timeSpentOnDay:{'2026-12-19':3600000}})],
   getAllProjects:async()=>[{id:'p',title:'项目'}],getAllTags:async()=>[{id:'a',title:'标签 A'},{id:'b',title:'标签 B'}],
@@ -40,10 +42,43 @@ setImmediate(()=>{
   assert.match(get('comparison').innerHTML,/共 1 个任务/);
   assert.match(get('comparison').innerHTML,/2 小时/);
   assert.match(get('comparison').innerHTML,/1 小时/);
+  assert.match(get('footprints').innerHTML,/项目/);
+  assert.match(get('discoveries').innerHTML,/1 天记录了时间/);
+  get('footprints').handlers.click({target:{closest:()=>({dataset:{project:'p'}})}});
+  assert.match(get('journey').innerHTML,/4 小时/);
+  assert.match(get('journey').innerHTML,/&lt;archived&gt;/);
+  get('replay-controls').handlers.change({target:{id:'replay-date',value:'2026-12-19'}});
+  assert.match(get('replay').innerHTML,/4 小时/);
+  assert.match(get('replay').innerHTML,/&lt;archived&gt;/);
+  get('replay-controls').handlers.change({target:{id:'replay-mode',value:'month'}});
+  assert.match(get('replay').innerHTML,/2026-12-01 — 2026-12-31/);
+  get('language').onclick();
+  assert.match(get('journey').innerHTML,/First tracked time/);
+  assert.match(get('replay').innerHTML,/Completed tasks/);
+  assert.match(get('discoveries').innerHTML,/tracked time/);
+  get('language').onclick();
   get('daily-mode').handlers.click({target:{dataset:{mode:'tag'}}});
   assert.match(get('legend').innerHTML,/标签 A 2 小时/);
   assert.match(get('legend').innerHTML,/标签 B 2 小时/);
   get('tag').value='a';get('tag').handlers.change();
   assert.equal(get('total').textContent,'4 小时 ');
-  console.log('Dashboard aggregation and date checks passed');
+  get('tag').value='missing';get('tag').handlers.change();
+  assert.match(get('discoveries').innerHTML,/没有足够的记录/);
+  assert.match(get('replay').innerHTML,/没有计时记录/);
+  setImmediate(async()=>{
+    assert.deepEqual(api.saved.map(x=>x[0]), ['en','zh','en','zh']);
+    assert.ok(api.saved.every(x=>x[1]==='language'));
+    const isolated = new Map();
+    const el = id => { if (!isolated.has(id)) isolated.set(id,new Element(id)); return isolated.get(id); };
+    el('range').value='7';
+    const missingDay = {...api, getDayContext:undefined, loadSyncedData:async()=> 'en', persistDataSynced:async()=>{throw new Error('storage unavailable')}};
+    vm.runInNewContext(script,{document:{documentElement:{},getElementById:el,querySelectorAll:()=>[]},PluginAPI:missingDay,Date,Map,Set,Number,String,Math,Object,Array});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.match(el('error').textContent,/Day context is unavailable/);
+    el('language').onclick();
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(el('storage-status').hidden,false);
+    assert.match(el('storage-status').textContent,/无法同步/);
+    console.log('Dashboard aggregation, language, and synced storage checks passed');
+  });
 });
