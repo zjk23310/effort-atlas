@@ -10,6 +10,7 @@ A Super Productivity plugin that visualizes time spent and completed tasks throu
 - Completed task counts and a timeline of completed tasks.
 - Estimated versus actual time for completed tasks.
 - Date range, project and tag filters; click chart bars or rankings for task details.
+- Use the grouped navigation buttons to open an individual chart or exploration view; selecting a project footprint opens its journey.
 - Switch between Chinese and English using the button at the top of the dashboard. The preference is stored using the plugin's synced data and may sync to other devices.
 - Explore all-history project footprints, sort them by recent activity, time or completed tasks, and open a project's journey with its tracked-time milestones and completed tasks.
 - Replay a chosen day, Monday–Sunday week or calendar month; see tracked tasks, project totals and completed tasks. Discoveries highlight facts from the dashboard's selected date range.
@@ -38,4 +39,4 @@ Compress-Archive -Path manifest.json,index.html -DestinationPath effort-dashboar
 
 The ZIP must contain `manifest.json` and `index.html` at its root. The generated ZIP is ignored by Git; upload it as a GitHub Release asset. GitHub's automatically generated source-code ZIP contains the entire repository under a top-level folder and is not the plugin installation package.
 
-Before publishing, make sure the version in `manifest.json`, committed source and installation package match. Push the source, open **Releases → Draft a new release**, create a matching tag (for example `v1.3.0`), select the target branch, add release notes, attach `effort-dashboard.zip`, and publish.
+Before publishing, make sure the version in `manifest.json`, committed source and installation package match. Push the source, open **Releases → Draft a new release**, create a matching tag (for example `v1.4.0`), select the target branch, add release notes, attach `effort-dashboard.zip`, and publish.

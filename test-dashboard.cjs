@@ -12,6 +12,8 @@ class Element {
 }
 const els = new Map();
 const get = id => { if (!els.has(id)) els.set(id,new Element(id)); return els.get(id); };
+const viewIds=['overview','daily','weekly','ranking','completed','project-share','tag-share','cumulative','weekday','timeline','comparison','footprints','journey','replay','discoveries','detail'];
+const views=viewIds.map(id=>{const e=new Element('view-'+id);e.dataset.view=id;return e});
 get('range').value='7';
 const t=(id,extra)=>({id,title:id,projectId:'p',tagIds:['a','b'],isDone:false,subTaskIds:[],timeSpentOnDay:{},...extra});
 const api={
@@ -22,8 +24,14 @@ const api={
   getAllProjects:async()=>[{id:'p',title:'项目'}],getAllTags:async()=>[{id:'a',title:'标签 A'},{id:'b',title:'标签 B'}],
   getDayContext:async()=>({todayStr:'2026-12-20',startOfNextDayDiffMs:4*3600000})
 };
-vm.runInNewContext(script,{document:{documentElement:{},getElementById:get,querySelectorAll:()=>[]},PluginAPI:api,Date,Map,Set,Number,String,Math,Object,Array});
+vm.runInNewContext(script,{document:{documentElement:{},getElementById:get,querySelectorAll:selector=>selector==='[data-view]'?views:[]},PluginAPI:api,Date,Map,Set,Number,String,Math,Object,Array});
 setImmediate(()=>{
+  assert.equal(views.find(v=>v.dataset.view==='overview').hidden,false);
+  assert.equal(views.find(v=>v.dataset.view==='daily').hidden,true);
+  get('navigation').handlers.click({target:{closest:()=>({dataset:{navigate:'daily'}})}});
+  assert.equal(views.find(v=>v.dataset.view==='overview').hidden,true);
+  assert.equal(views.find(v=>v.dataset.view==='daily').hidden,false);
+  assert.match(get('navigation').innerHTML,/data-navigate="daily" aria-pressed="true"/);
   assert.equal(get('total').textContent,'4 小时 ');
   get('language').onclick();
   assert.match(get('total').textContent,/4 hr/);
@@ -45,6 +53,8 @@ setImmediate(()=>{
   assert.match(get('footprints').innerHTML,/项目/);
   assert.match(get('discoveries').innerHTML,/1 天记录了时间/);
   get('footprints').handlers.click({target:{closest:()=>({dataset:{project:'p'}})}});
+  assert.equal(views.find(v=>v.dataset.view==='journey').hidden,false);
+  assert.equal(views.find(v=>v.dataset.view==='daily').hidden,true);
   assert.match(get('journey').innerHTML,/4 小时/);
   assert.match(get('journey').innerHTML,/&lt;archived&gt;/);
   get('replay-controls').handlers.change({target:{id:'replay-date',value:'2026-12-19'}});
