@@ -1,0 +1,18 @@
+{
+  "id": "effort-dashboard-local",
+  "name": "Effort Atlas · 努力图谱",
+  "version": "1.1.0",
+  "manifestVersion": 1,
+  "minSupVersion": "20.4.0",
+  "description": "用直观的图表记录时间投入、任务成果与成长轨迹的 Super Productivity 插件。",
+  "iFrame": true,
+  "uiKit": false,
+  "permissions": [
+    "getTasks",
+    "getArchivedTasks",
+    "getAllProjects",
+    "getAllTags"
+  ],
+  "hooks": [],
+  "dataSharing": []
+}

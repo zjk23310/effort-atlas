@@ -1,0 +1,8 @@
+# Generated plugin package
+/effort-dashboard.zip
+
+# Local dependencies and editor / OS files
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
