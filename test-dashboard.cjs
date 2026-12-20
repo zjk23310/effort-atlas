@@ -6,6 +6,7 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 class Element {
   constructor(id) { this.id=id; this.value=''; this.hidden=false; this.textContent=''; this.innerHTML=''; this.dataset={}; this.handlers={}; }
   addEventListener(type, fn) { this.handlers[type]=fn; }
+  setAttribute() {}
   querySelectorAll() { return []; }
   scrollIntoView() {}
 }
@@ -19,9 +20,14 @@ const api={
   getAllProjects:async()=>[{id:'p',title:'项目'}],getAllTags:async()=>[{id:'a',title:'标签 A'},{id:'b',title:'标签 B'}],
   getDayContext:async()=>({todayStr:'2026-12-20',startOfNextDayDiffMs:4*3600000})
 };
-vm.runInNewContext(script,{document:{getElementById:get,querySelectorAll:()=>[]},PluginAPI:api,Date,Map,Set,Number,String,Math,Object,Array});
+vm.runInNewContext(script,{document:{documentElement:{},getElementById:get,querySelectorAll:()=>[]},PluginAPI:api,Date,Map,Set,Number,String,Math,Object,Array});
 setImmediate(()=>{
   assert.equal(get('total').textContent,'4 小时 ');
+  get('language').onclick();
+  assert.match(get('total').textContent,/4 hr/);
+  assert.match(get('comparison').innerHTML,/Estimate/);
+  assert.match(get('timeline').innerHTML,/&lt;archived&gt;/);
+  get('language').onclick();
   assert.equal(get('completed').textContent,'1 件');
   assert.equal(get('active').textContent,'1 天');
   assert.match(get('daily').innerHTML,/2026-12-19 · 4 小时/);

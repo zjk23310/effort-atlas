@@ -1,25 +1,37 @@
-# Effort Atlas · 努力图谱
+# Effort Atlas
 
-用直观的图表记录时间投入、任务成果与成长轨迹的 Super Productivity 插件。
+A Super Productivity plugin that visualizes time spent and completed tasks through charts. All statistics are processed locally.
 
-适用于 Super Productivity 20.4.0 的本地统计插件。设置 → 插件 → 社区 → 从文件安装，选择 `effort-dashboard.zip`；启用后从侧边栏打开「Effort Atlas · 努力图谱」。重新安装相同插件 ID 可更新原插件。
+## Features
 
-支持最近 7 天、30 天、12 周或自定义日期，以及项目、标签筛选。点击日柱、周柱或排行可以查看任务明细；点击完成数柱查看完成任务。刷新按钮重新读取数据。
+- Daily tracked time grouped by project or tag, and weekly time trends.
+- Project and tag rankings and share charts.
+- Cumulative tracked time and average time by day of the week.
+- Completed task counts and a timeline of completed tasks.
+- Estimated versus actual time for completed tasks.
+- Date range, project and tag filters; click chart bars or rankings for task details.
+- Switch between Chinese and English using the button at the top of the dashboard. The preference is stored locally when browser storage is available.
 
-新增项目与标签占比环形图、范围内累计投入曲线、按星期平均投入、已完成任务时间线以及预估与实际耗时对比。星期平均包括范围内无记录的日期；累计曲线从范围第一天开始。预估对比按项目汇总范围内完成、预估大于零且没有子任务的任务，实际值采用任务的全生命周期累计耗时，而非仅范围内耗时；父任务不计入以避免父子重复。各图表均受日期、项目和标签筛选影响。
+## Installation
 
-统计包括当前和归档任务。父任务的每日时间扣除已读取子任务的对应时间，剩余时间保留给父任务；若子任务记录不完整，父任务剩余时间无法准确细分。完成数包括当前为已完成且有完成时间的父任务和子任务；重新打开、删除任务会改变统计。完成日期使用应用的跨日设置。筛选和分组使用任务当前的项目和标签，不代表历史属性。
+Requires Super Productivity **20.4.0 or later**. Download `effort-dashboard.zip` from the repository's Releases page. In Super Productivity, open **Settings → Plugins → Community → Install from file**, choose the ZIP, and enable the plugin. Open **Effort Atlas** from the sidebar. Uploading a newer ZIP with the same plugin ID replaces the existing installation.
 
-项目分组直接计入所属项目；标签分组将多标签任务的时间在其标签之间均分（不包括 TODAY 系统标签），无标签计入「无标签」，因此堆叠总时长与总投入一致。标签筛选则统计匹配任务的全部时长。项目或标签已删除时保留未知 ID 的记录。所有处理在设备本地完成，不发送网络请求。
+## How statistics are calculated
 
-## 开发与发布
+Statistics include active and archived tasks. Time already recorded on child tasks is deducted from the parent task's daily time; if child records are missing, the remainder cannot be attributed precisely. Completed counts include parents and subtasks currently marked complete and with a completion date. Reopening or deleting a task can change historical counts. Completion dates follow the app's day rollover setting. Project and tag groupings reflect each task's current assignments, not historical assignments.
 
-在本目录执行 `node test-dashboard.cjs` 运行基础统计测试。使用 Windows PowerShell 打包：
+Time for tasks with multiple tags is divided evenly among those tags (excluding the special TODAY tag); untagged time is shown separately. Tag filtering includes the full time of matching tasks. Records with deleted projects or tags remain visible under an unknown ID.
+
+Weekday averages include days with no tracked time. The cumulative chart starts at the beginning of the selected range. The estimated-versus-actual chart includes completed leaf tasks with a positive estimate, grouped by project; actual time is the task's lifetime total, even outside the selected completion-date range. Parent tasks are excluded to avoid double counting. All charts follow the date, project and tag filters.
+
+## Development and releases
+
+Run `node test-dashboard.cjs` for the dashboard's basic aggregation tests. To package the plugin in Windows PowerShell, run:
 
 ```powershell
 Compress-Archive -Path manifest.json,index.html -DestinationPath effort-dashboard.zip -Force
 ```
 
-打包文件的根目录必须直接包含 `manifest.json` 和 `index.html`。生成的 ZIP 已由 `.gitignore` 排除，发布时将它作为 GitHub Release 附件上传。GitHub 自动生成的 Source code ZIP 包含整个仓库和外层目录，不是插件安装包。
+The ZIP must contain `manifest.json` and `index.html` at its root. The generated ZIP is ignored by Git; upload it as a GitHub Release asset. GitHub's automatically generated source-code ZIP contains the entire repository under a top-level folder and is not the plugin installation package.
 
-发布前确认 `manifest.json` 中的版本号、代码和安装包一致，把源码提交并推送到 GitHub。在仓库的 **Releases → Draft a new release** 中创建对应标签（例如 `v1.1.0`），选择要发布的分支，填写标题和版本说明，上传 `effort-dashboard.zip`，然后发布。
+Before publishing, make sure the version in `manifest.json`, committed source and installation package match. Push the source, open **Releases → Draft a new release**, create a matching tag (for example `v1.2.0`), select the target branch, add release notes, attach `effort-dashboard.zip`, and publish.
