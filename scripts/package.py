@@ -6,7 +6,7 @@ import hashlib
 import json
 
 root = Path(__file__).resolve().parent.parent
-files = {"manifest.json": root / "manifest.json", "index.html": root / "src" / "index.html", "icon.svg": root / "src" / "icon.svg"}
+files = {"manifest.json": root / "manifest.json", "plugin.js": root / "src" / "plugin.js", "index.html": root / "src" / "index.html", "icon.svg": root / "src" / "icon.svg"}
 manifest = json.loads(files["manifest.json"].read_text(encoding="utf-8"))
 if not manifest.get("id") or not manifest.get("version"):
     raise ValueError("The manifest must include an id and version")
