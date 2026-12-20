@@ -6,6 +6,7 @@
   "minSupVersion": "20.4.0",
   "description": "用直观的图表记录时间投入、任务成果与成长轨迹的 Super Productivity 插件。",
   "iFrame": true,
+  "icon": "icon.svg",
   "uiKit": false,
   "permissions": [
     "getTasks",
